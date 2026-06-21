@@ -35,7 +35,7 @@ agent:
 Qualquer output client-facing falha se tiver:
 
 - Erros claros de portugues, concordancia, acentuacao ou UTF-8
-- Termos internos: Dr-Opus, Toque de Wisky, AIOX, @mentions, nomes de agentes/personas
+- Termos internos: Toque de Wisky, AIOX, @mentions, nomes de agentes/personas
 - Terceira pessoa falando pelo especialista em textos de venda
 - `fbq(` ou Meta Pixel instalado diretamente
 - Plataforma que nao seja Ticto
@@ -73,7 +73,7 @@ Tambem falhar se:
 - Fase 06 gerar mais ou menos que 10 anuncios.
 - Fase 09 gerar mais ou menos que 10 criativos visuais.
 - Fase 10 gerar qualquer pagina alem de `tsl.html` e `lp-short.html`.
-- Qualquer agente tentar importar `launch-workflow.yaml` do Dr-Opus como plano de execucao.
+- Qualquer agente tentar importar workflow externo completo como plano de execucao.
 
 ## Rubrica Por Fase
 

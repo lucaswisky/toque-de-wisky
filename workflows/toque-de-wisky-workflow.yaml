@@ -4,24 +4,23 @@ workflow:
   version: "1.0"
   type: "low-ticket-lite"
   squad: "Toque de Wisky"
-  parent: "Dr-Opus"
   description: |
-    Workflow Lite baseado no Dr-Opus. Mantem discovery, avatar, oferta,
+    Workflow Lite para funis low-ticket. Mantem discovery, avatar, oferta,
     Big Idea, TSL, LP Short, 10 anuncios, criativos visuais, paginas HTML,
     auditoria, performance, deploy e checklist final.
 
   execution_contract:
     source_of_truth: |
       Este arquivo e a fonte da verdade operacional do Toque de Wisky.
-      Agentes herdados do Dr-Opus devem seguir somente as fases, tasks,
-      outputs e dependencias declaradas aqui.
+      Agentes operacionais devem seguir somente as fases, tasks, outputs e
+      dependencias declaradas aqui.
     canonical_rules: squads/Toque-de-Wisky/rules/toque-de-wisky-rules.md
-    inherit_rules_from_dr_opus: false
-    inherit_workflow_from_dr_opus: false
+    inherit_external_rules: false
+    inherit_external_workflow: false
     hard_rule: |
-      Nenhuma fase, task ou output removido do Dr-Opus pode ser executado
-      por memoria do agente, habito do workflow completo ou referencia em
-      task herdada. Em caso de conflito, este workflow e o pre-qa-lite vencem.
+      Nenhuma fase, task ou output fora do escopo Lite pode ser executado por
+      memoria do agente, habito de workflow completo ou referencia externa. Em
+      caso de conflito, este workflow e o pre-qa-lite vencem.
     allowed_outputs:
       - "squads/{project_slug}/"
       - "squads/{project_slug}/squad.yaml"
@@ -91,7 +90,7 @@ workflow:
       - phase-13-deploy
       - phase-14-checklist-final
 
-  removed_from_dr_opus:
+  removed_from_full_scope:
     - phase-2-funnel
     - phase-3b-vsl
     - phase-3-tsl-vsl

@@ -35,8 +35,8 @@ O squad filho DEVE estender:
 extends: squads/Toque-de-Wisky/squad.yaml
 ```
 
-Nao estender `squads/Dr-Opus/squad.yaml` diretamente. O filho deve puxar as
-regras, workflow, tasks e guardrails do Toque de Wisky.
+Nao estender squads externos diretamente. O filho deve puxar as regras,
+workflow, tasks e guardrails do Toque de Wisky.
 
 ## Perguntas Obrigatorias
 
@@ -116,7 +116,7 @@ Gerar `data/funnel-specs.md` com:
 
 - Criar outputs finais nesta fase.
 - Rodar copy, pesquisa, oferta, pagina ou criativos antes do squad filho existir.
-- Criar estrutura do Dr-Opus completo.
+- Criar estrutura de funil completo.
 - Criar pastas de emails, analytics, traffic, PDFs, VSL, upsell, downsell ou obrigado.
 
 ## Success Criteria

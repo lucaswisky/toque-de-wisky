@@ -1,10 +1,9 @@
 # Toque de Wisky
 
 Toque de Wisky e o squad Lite para criacao rapida de funis low-ticket dentro
-do ecossistema Midas/AIOX. Ele foi desenhado como uma versao enxuta do
-Dr-Opus: preserva a disciplina de estrategia, copy, visual, paginas, auditoria
-e deploy, mas remove tudo que deixaria o projeto pesado demais para uma oferta
-simples de entrada.
+do ecossistema Midas/AIOX. Ele preserva a disciplina de estrategia, copy,
+visual, paginas, auditoria e deploy, mas remove tudo que deixaria o projeto
+pesado demais para uma oferta simples de entrada.
 
 O objetivo e sair de um briefing inicial para um funil publicavel com:
 
@@ -46,37 +45,31 @@ Nao use este squad quando o projeto exige:
 - Conversao de todos os outputs para PDF.
 - Pacote de 50 anuncios.
 
-Para esses casos, use o Dr-Opus completo ou crie outro squad adequado.
+Para esses casos, use um squad de funil completo ou crie outro fluxo adequado.
 
 ## Dependencias
 
-Toque de Wisky e um squad derivado. Ele nao substitui o Dr-Opus, ele controla
-como os agentes herdados do Dr-Opus devem operar dentro de um escopo Lite.
+Toque de Wisky e um squad operacional para workspaces AIOX com agentes
+compativeis. Ele define como cada agente deve operar dentro de um escopo Lite.
 
-Dependencias esperadas no workspace AIOX:
+Dependencias esperadas no workspace:
 
-- `squads/Dr-Opus/squad.yaml`
-- Agentes herdados do Dr-Opus:
-  - `dr-master`
-  - `sherlock-holmes`
-  - `copy-chief`
-  - `visual-designer`
-  - `page-generator`
-  - `pente-fino-lp`
-  - `dan-kennedy`
+- Runtime AIOX compativel.
+- Agentes operacionais:
+  - `dr-master` ou orquestrador equivalente
+  - `sherlock-holmes` ou pesquisador de avatar equivalente
+  - `copy-chief` ou copy lead equivalente
+  - `visual-designer` ou designer visual equivalente
+  - `page-generator` ou gerador de paginas equivalente
+  - `pente-fino-lp` ou auditor de paginas equivalente
+  - `dan-kennedy` ou engenheiro de oferta equivalente
 - Regras globais de compliance Meta Ads, voz em primeira pessoa e clean output.
 - Cloudflare Pages para deploy.
 - Checkout Ticto para CTAs e produtos.
 
-O arquivo principal `squad.yaml` declara:
-
-```yaml
-extends: squads/Dr-Opus/squad.yaml
-```
-
-Isso significa que o Toque de Wisky herda a forca operacional do Dr-Opus, mas
-o workflow e as regras deste squad vencem qualquer memoria, habito ou fase do
-Dr-Opus completo.
+O arquivo principal `squad.yaml` declara o contrato operacional do squad. O
+workflow e as regras deste pacote vencem qualquer memoria, habito ou fase de
+um fluxo externo mais amplo.
 
 ## Como Instalar No Workspace
 
@@ -149,7 +142,8 @@ O squad filho deve estender o Toque de Wisky:
 extends: squads/Toque-de-Wisky/squad.yaml
 ```
 
-Ele nunca deve estender o Dr-Opus diretamente.
+Ele nunca deve estender um squad externo diretamente quando estiver sendo
+executado como projeto Toque de Wisky.
 
 Isso garante que o projeto filho receba:
 
@@ -300,7 +294,7 @@ Todo texto client-facing deve:
 - Evitar falar do especialista em terceira pessoa.
 - Ter portugues revisado.
 - Nao conter placeholders.
-- Nao mencionar agentes, squads, AIOX, Dr-Opus, Toque de Wisky ou bastidores.
+- Nao mencionar agentes, squads, AIOX, Toque de Wisky ou bastidores.
 - Respeitar compliance Meta Ads quando for usado em anuncio ou pagina de trafego.
 - Usar Ticto como plataforma de checkout.
 
@@ -377,15 +371,15 @@ Primeira dobra recomendada:
 
 ## Anti-Atropelo
 
-Este squad existe para impedir que agentes herdados executem o Dr-Opus completo
-por habito. O contrato anti-atropelo e simples:
+Este squad existe para impedir que agentes executem fases de funil completo por
+habito. O contrato anti-atropelo e simples:
 
 - O workflow do Toque de Wisky e a fonte da verdade.
 - As tasks Lite vencem tasks herdadas.
 - `pre-qa-lite` bloqueia qualquer output fora do escopo.
 - Nenhuma fase removida pode ser reintroduzida sem mudanca formal do squad.
-- Squads filhos carregam regras do Toque de Wisky, nao regras do Dr-Opus
-  diretamente.
+- Squads filhos carregam regras do Toque de Wisky, nao regras de squads
+  externos diretamente.
 
 Outputs proibidos:
 
@@ -435,7 +429,7 @@ Fluxo esperado:
 
 Antes de iniciar:
 
-- Dr-Opus existe no workspace.
+- O runtime AIOX e os agentes compativeis existem no workspace.
 - Toque de Wisky esta em `squads/Toque-de-Wisky/`.
 - Produto sera low-ticket.
 - Checkout sera Ticto.
@@ -496,9 +490,8 @@ Mudancas que exigem revisao formal do squad:
 
 ## Resumo
 
-Toque de Wisky e para produzir rapido sem virar bagunca. Ele usa a estrutura do
-Dr-Opus, mas obriga o projeto a ficar pequeno, publicavel e controlado. A regra
-central e sempre a mesma:
+Toque de Wisky e para produzir rapido sem virar bagunca. Ele obriga o projeto a
+ficar pequeno, publicavel e controlado. A regra central e sempre a mesma:
 
 ```text
 Criar squad filho -> seguir workflow Lite -> validar com Pre-QA -> publicar TSL e LP Short -> entregar checklist final.

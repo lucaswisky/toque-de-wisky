@@ -1,14 +1,14 @@
 # Regras Canonicas Do Toque de Wisky
 
 > Estas sao as regras que squads filhos do Toque de Wisky devem carregar.
-> Nao usar `squads/Dr-Opus/` como contrato operacional do projeto filho.
+> Nao usar squads externos como contrato operacional do projeto filho.
 
 ## Fonte De Execucao
 
 - O workflow oficial e `squads/Toque-de-Wisky/workflows/toque-de-wisky-workflow.yaml`.
 - O `squad.yaml` oficial e `squads/Toque-de-Wisky/squad.yaml`.
 - Todo squad filho deve usar `extends: squads/Toque-de-Wisky/squad.yaml`.
-- Nenhum squad filho deve estender `squads/Dr-Opus/squad.yaml` diretamente.
+- Nenhum squad filho deve estender squads externos diretamente.
 
 ## Escopo Lite
 
@@ -94,8 +94,8 @@ Nao produzir:
 
 ## Anti-Atropelo
 
-- Agentes herdados devem seguir o workflow do Toque de Wisky, nao memoria do
-  Dr-Opus completo.
+- Agentes operacionais devem seguir o workflow do Toque de Wisky, nao memoria
+  de fluxos completos.
 - Se uma task herdada conflitar com o Toque de Wisky, prevalece a task Lite,
   este arquivo de regras e o `pre-qa-lite`.
 - Nenhum agente pode executar fase, task ou output removido do Lite.

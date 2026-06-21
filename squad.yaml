@@ -1,14 +1,12 @@
 name: "Toque de Wisky"
 version: 1.0.0
-description: "Squad Lite para criacao rapida de funis low-ticket Midas. Herda agentes, regras, templates e SOPs do Dr-Opus, mas usa workflow enxuto sem funil completo, VSL, emails, analytics, apresentacao final e pacote de PDFs."
+description: "Squad Lite para criacao rapida de funis low-ticket Midas. Define agentes, regras, templates e SOPs para um workflow enxuto sem funil completo, VSL, emails, analytics, apresentacao final e pacote de PDFs."
 author: "Lucas Wisky / Midas.IA"
 license: MIT
 
-extends: squads/Dr-Opus/squad.yaml
-
 aios:
   minVersion: "2.1.0"
-  type: derivative-squad
+  type: base-squad
 
 metadata:
   created: "2026-06-21"
@@ -19,22 +17,21 @@ metadata:
   platform: "Ticto"
   automation_level: high
   human_approval: strategic_only
-  is_base: false
-  parent_squad: "Dr-Opus"
+  is_base: true
   description: |
-    Toque de Wisky e a versao Lite do Dr-Opus para produzir rapidamente
-    avatar, oferta, Big Idea, TSL, LP Short, 10 ads, criativos visuais,
-    paginas HTML, auditoria, performance, deploy e checklist final.
+    Toque de Wisky produz rapidamente avatar, oferta, Big Idea, TSL,
+    LP Short, 10 ads, criativos visuais, paginas HTML, auditoria,
+    performance, deploy e checklist final.
 
 components:
-  inherited_agents:
-    - squads/Dr-Opus/agents/dr-master.md
-    - squads/Dr-Opus/agents/sherlock-holmes.md
-    - squads/Dr-Opus/agents/copy-chief.md
-    - squads/Dr-Opus/agents/visual-designer.md
-    - squads/Dr-Opus/agents/page-generator.md
-    - squads/Dr-Opus/agents/pente-fino-lp.md
-    - squads/Dr-Opus/agents/copy-sub-squad/dan-kennedy.md
+  required_agent_ids:
+    - dr-master
+    - sherlock-holmes
+    - copy-chief
+    - visual-designer
+    - page-generator
+    - pente-fino-lp
+    - dan-kennedy
   agents:
     - agents/pre-qa-lite.md
   rules:
@@ -60,8 +57,8 @@ workflow_contract:
   primary_workflow: workflows/toque-de-wisky-workflow.yaml
   source_of_truth: |
     O workflow `workflows/toque-de-wisky-workflow.yaml` e a fonte da verdade.
-    Agentes herdados do Dr-Opus NAO podem executar fases, tasks ou outputs que
-    nao estejam listados neste workflow.
+    Agentes operacionais NAO podem executar fases, tasks ou outputs que nao
+    estejam listados neste workflow.
   active_phases:
     - phase-01-onboarding
     - phase-02-avatar
@@ -77,7 +74,7 @@ workflow_contract:
     - phase-12-performance
     - phase-13-deploy
     - phase-14-checklist-final
-  removed_from_dr_opus:
+  removed_from_full_scope:
     - phase-2-funnel
     - phase-3b-vsl
     - phase-3-tsl-vsl
@@ -94,7 +91,7 @@ rule_contract:
     - squads/Toque-de-Wisky/rules/toque-de-wisky-rules.md
   operational_rule: |
     Agentes e squads filhos DEVEM carregar as regras canonicas do Toque de Wisky.
-    Squads filhos NAO devem carregar regras do Dr-Opus diretamente.
+    Squads filhos NAO devem carregar regras de squads externos diretamente.
   applies_to:
     ads: "Regras canonicas do Toque de Wisky: Compliance Meta, primeira pessoa, portugues revisado, clean output e Ticto Only"
     pages: "Regras canonicas do Toque de Wisky: estrutura visual/HTML, mobile-first, primeira dobra, Hero Antes/Depois, WebP, UTMify"
@@ -112,7 +109,7 @@ execution_guardrails:
   severity: MUST
   rules:
     - "Executar somente fases em workflow_contract.active_phases"
-    - "Nao importar launch-workflow.yaml do Dr-Opus como plano de execucao"
+    - "Nao importar workflow externo completo como plano de execucao"
     - "Nao executar tasks removidas, mesmo que o agente herdado mencione essas tasks"
     - "Se uma task herdada conflitar com Toque de Wisky, prevalece a task Lite ou pre-qa-lite"
     - "Pre-QA Lite deve bloquear qualquer output de fase removida"
@@ -123,8 +120,8 @@ rules:
     severity: MUST
     name: "Volume Lite de Ads"
     description: |
-      Toque de Wisky produz exatamente 10 anuncios Meta Ads em vez dos
-      50 anuncios do Dr-Opus completo.
+      Toque de Wisky produz exatamente 10 anuncios Meta Ads em vez de pacotes
+      extensos de campanha.
     applies_to:
       - tasks/copy-creation-lite.md
       - agents/pre-qa-lite.md
@@ -151,7 +148,7 @@ rules:
 
 keywords:
   - toque-de-wisky
-  - dr-opus-lite
+  - toque-de-wisky-lite
   - low-ticket
   - ticto
   - tsl
