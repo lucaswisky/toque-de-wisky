@@ -4,10 +4,6 @@ description: "Squad Lite para criacao rapida de funis low-ticket Midas. Define a
 author: "Lucas Wisky / Midas.IA"
 license: MIT
 
-aios:
-  minVersion: "2.1.0"
-  type: base-squad
-
 metadata:
   created: "2026-06-21"
   updated: "2026-06-21"
@@ -18,13 +14,15 @@ metadata:
   automation_level: high
   human_approval: strategic_only
   is_base: true
+  autonomy: full
   description: |
     Toque de Wisky produz rapidamente avatar, oferta, Big Idea, TSL,
     LP Short, 10 ads, criativos visuais, paginas HTML, auditoria,
-    performance, deploy e checklist final.
+    performance, deploy e checklist final com seus proprios agentes,
+    regras, skills, tasks e workflow.
 
 components:
-  required_agent_ids:
+  agent_roles:
     - dr-master
     - sherlock-holmes
     - copy-chief

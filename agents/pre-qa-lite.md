@@ -35,7 +35,7 @@ agent:
 Qualquer output client-facing falha se tiver:
 
 - Erros claros de portugues, concordancia, acentuacao ou UTF-8
-- Termos internos: Toque de Wisky, AIOX, @mentions, nomes de agentes/personas
+- Termos internos: Toque de Wisky, @mentions, nomes de agentes/personas
 - Terceira pessoa falando pelo especialista em textos de venda
 - `fbq(` ou Meta Pixel instalado diretamente
 - Plataforma que nao seja Ticto

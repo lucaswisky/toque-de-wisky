@@ -1,9 +1,10 @@
 # Toque de Wisky
 
-Toque de Wisky e o squad Lite para criacao rapida de funis low-ticket dentro
-do ecossistema Midas/AIOX. Ele preserva a disciplina de estrategia, copy,
-visual, paginas, auditoria e deploy, mas remove tudo que deixaria o projeto
-pesado demais para uma oferta simples de entrada.
+Toque de Wisky e um squad Lite autonomo para criacao rapida de funis
+low-ticket. Ele ja traz seus proprios agentes, regras, skills, tasks e
+workflow para preservar a disciplina de estrategia, copy, visual, paginas,
+auditoria e deploy sem deixar o projeto pesado demais para uma oferta simples
+de entrada.
 
 O objetivo e sair de um briefing inicial para um funil publicavel com:
 
@@ -47,33 +48,31 @@ Nao use este squad quando o projeto exige:
 
 Para esses casos, use um squad de funil completo ou crie outro fluxo adequado.
 
-## Dependencias
+## Autonomia Do Squad
 
-Toque de Wisky e um squad operacional para workspaces AIOX com agentes
-compativeis. Ele define como cada agente deve operar dentro de um escopo Lite.
+Toque de Wisky foi desenhado para funcionar como um pacote independente. O
+contrato do squad define os papeis dos agentes, as regras de execucao, as
+skills necessarias, as tasks atomicas, o workflow completo e o gate automatico
+de qualidade.
 
-Dependencias esperadas no workspace:
+O pacote inclui:
 
-- Runtime AIOX compativel.
-- Agentes operacionais:
-  - `dr-master` ou orquestrador equivalente
-  - `sherlock-holmes` ou pesquisador de avatar equivalente
-  - `copy-chief` ou copy lead equivalente
-  - `visual-designer` ou designer visual equivalente
-  - `page-generator` ou gerador de paginas equivalente
-  - `pente-fino-lp` ou auditor de paginas equivalente
-  - `dan-kennedy` ou engenheiro de oferta equivalente
-- Regras globais de compliance Meta Ads, voz em primeira pessoa e clean output.
-- Cloudflare Pages para deploy.
-- Checkout Ticto para CTAs e produtos.
+- Manifesto operacional em `squad.yaml`.
+- Workflow oficial em `workflows/toque-de-wisky-workflow.yaml`.
+- Regras canonicas em `rules/toque-de-wisky-rules.md`.
+- Tasks de execucao em `tasks/`.
+- Gate automatico em `agents/pre-qa-lite.md`.
+- Papeis de agentes definidos no manifesto.
+- Skills e criterios de qualidade descritos nas tasks e regras.
 
 O arquivo principal `squad.yaml` declara o contrato operacional do squad. O
 workflow e as regras deste pacote vencem qualquer memoria, habito ou fase de
 um fluxo externo mais amplo.
 
-## Como Instalar No Workspace
+## Como Instalar
 
-Dentro de um projeto AIOX, o squad deve existir neste caminho canonico:
+O squad deve existir neste caminho canonico quando usado dentro de uma base com
+varios squads:
 
 ```text
 squads/Toque-de-Wisky/
@@ -294,7 +293,7 @@ Todo texto client-facing deve:
 - Evitar falar do especialista em terceira pessoa.
 - Ter portugues revisado.
 - Nao conter placeholders.
-- Nao mencionar agentes, squads, AIOX, Toque de Wisky ou bastidores.
+- Nao mencionar agentes, squads, Toque de Wisky ou bastidores.
 - Respeitar compliance Meta Ads quando for usado em anuncio ou pagina de trafego.
 - Usar Ticto como plataforma de checkout.
 
@@ -429,7 +428,7 @@ Fluxo esperado:
 
 Antes de iniciar:
 
-- O runtime AIOX e os agentes compativeis existem no workspace.
+- O pacote Toque de Wisky esta disponivel na base de squads.
 - Toque de Wisky esta em `squads/Toque-de-Wisky/`.
 - Produto sera low-ticket.
 - Checkout sera Ticto.
