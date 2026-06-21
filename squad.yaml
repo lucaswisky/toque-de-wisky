@@ -1,0 +1,160 @@
+name: "Toque de Wisky"
+version: 1.0.0
+description: "Squad Lite para criacao rapida de funis low-ticket Midas. Herda agentes, regras, templates e SOPs do Dr-Opus, mas usa workflow enxuto sem funil completo, VSL, emails, analytics, apresentacao final e pacote de PDFs."
+author: "Lucas Wisky / Midas.IA"
+license: MIT
+
+extends: squads/Dr-Opus/squad.yaml
+
+aios:
+  minVersion: "2.1.0"
+  type: derivative-squad
+
+metadata:
+  created: "2026-06-21"
+  updated: "2026-06-21"
+  domain: marketing
+  sub_domain: direct_response_low_ticket_lite
+  funnel_type: low_ticket_lite
+  platform: "Ticto"
+  automation_level: high
+  human_approval: strategic_only
+  is_base: false
+  parent_squad: "Dr-Opus"
+  description: |
+    Toque de Wisky e a versao Lite do Dr-Opus para produzir rapidamente
+    avatar, oferta, Big Idea, TSL, LP Short, 10 ads, criativos visuais,
+    paginas HTML, auditoria, performance, deploy e checklist final.
+
+components:
+  inherited_agents:
+    - squads/Dr-Opus/agents/dr-master.md
+    - squads/Dr-Opus/agents/sherlock-holmes.md
+    - squads/Dr-Opus/agents/copy-chief.md
+    - squads/Dr-Opus/agents/visual-designer.md
+    - squads/Dr-Opus/agents/page-generator.md
+    - squads/Dr-Opus/agents/pente-fino-lp.md
+    - squads/Dr-Opus/agents/copy-sub-squad/dan-kennedy.md
+  agents:
+    - agents/pre-qa-lite.md
+  rules:
+    - rules/toque-de-wisky-rules.md
+  tasks:
+    - tasks/onboarding-create-child-squad-lite.md
+    - tasks/avatar-deep-research-lite.md
+    - tasks/offer-engineering-lite.md
+    - tasks/create-big-idea-lite.md
+    - tasks/copy-creation-lite.md
+    - tasks/copy-creation-short-lite.md
+    - tasks/visual-asset-design-lite.md
+    - tasks/ad-creative-production-lite.md
+    - tasks/generate-pages-lite.md
+    - tasks/audit-lp-lite.md
+    - tasks/performance-gate-lite.md
+    - tasks/deploy-pages-lite.md
+    - tasks/checklist-final-lite.md
+  workflows:
+    - workflows/toque-de-wisky-workflow.yaml
+
+workflow_contract:
+  primary_workflow: workflows/toque-de-wisky-workflow.yaml
+  source_of_truth: |
+    O workflow `workflows/toque-de-wisky-workflow.yaml` e a fonte da verdade.
+    Agentes herdados do Dr-Opus NAO podem executar fases, tasks ou outputs que
+    nao estejam listados neste workflow.
+  active_phases:
+    - phase-01-onboarding
+    - phase-02-avatar
+    - phase-03-offer
+    - phase-04-validation
+    - phase-05-strategy
+    - phase-06-copy
+    - phase-07-lp-short
+    - phase-08-visual
+    - phase-09-ad-creatives
+    - phase-10-pages
+    - phase-11-audit
+    - phase-12-performance
+    - phase-13-deploy
+    - phase-14-checklist-final
+  removed_from_dr_opus:
+    - phase-2-funnel
+    - phase-3b-vsl
+    - phase-3-tsl-vsl
+    - phase-3d-upsell-vsl
+    - phase-3e-downsell-vsl
+    - phase-4-email
+    - phase-5-traffic
+    - phase-6-analytics
+    - phase-8-presentation
+    - phase-9-delivery
+
+rule_contract:
+  canonical_rules:
+    - squads/Toque-de-Wisky/rules/toque-de-wisky-rules.md
+  operational_rule: |
+    Agentes e squads filhos DEVEM carregar as regras canonicas do Toque de Wisky.
+    Squads filhos NAO devem carregar regras do Dr-Opus diretamente.
+  applies_to:
+    ads: "Regras canonicas do Toque de Wisky: Compliance Meta, primeira pessoa, portugues revisado, clean output e Ticto Only"
+    pages: "Regras canonicas do Toque de Wisky: estrutura visual/HTML, mobile-first, primeira dobra, Hero Antes/Depois, WebP, UTMify"
+    copy: "Regras canonicas do Toque de Wisky: primeira pessoa, portugues, zero termos internos e promessa compativel com compliance"
+  lite_overrides:
+    - "Ads copy: exatamente 10 anuncios, nao 50"
+    - "Criativos visuais: exatamente 10 imagens, nao 16+"
+    - "Paginas HTML: apenas TSL e LP Short"
+    - "Hero da pagina pode usar antes/depois"
+    - "Criativos de anuncio continuam com zero antes/depois"
+    - "Nao gerar VSL, TSL+VSL, upsell, downsell, obrigado, emails, analytics, apresentacao final ou PDFs"
+
+execution_guardrails:
+  enabled: true
+  severity: MUST
+  rules:
+    - "Executar somente fases em workflow_contract.active_phases"
+    - "Nao importar launch-workflow.yaml do Dr-Opus como plano de execucao"
+    - "Nao executar tasks removidas, mesmo que o agente herdado mencione essas tasks"
+    - "Se uma task herdada conflitar com Toque de Wisky, prevalece a task Lite ou pre-qa-lite"
+    - "Pre-QA Lite deve bloquear qualquer output de fase removida"
+
+rules:
+  ads_volume_lite:
+    enabled: true
+    severity: MUST
+    name: "Volume Lite de Ads"
+    description: |
+      Toque de Wisky produz exatamente 10 anuncios Meta Ads em vez dos
+      50 anuncios do Dr-Opus completo.
+    applies_to:
+      - tasks/copy-creation-lite.md
+      - agents/pre-qa-lite.md
+  pages_lite:
+    enabled: true
+    severity: MUST
+    name: "Paginas Lite"
+    description: |
+      Toque de Wisky gera e deploya apenas TSL e LP Short.
+      Nao gerar TSL+VSL, Upsell, Downsell ou Obrigado neste workflow.
+    applies_to:
+      - tasks/generate-pages-lite.md
+      - tasks/deploy-pages-lite.md
+  ticto_only:
+    enabled: true
+    severity: MUST
+    name: "Ticto Only"
+    description: "Checkout e produtos sempre em Ticto. Nenhuma outra plataforma deve ser sugerida."
+  pre_qa_auto:
+    enabled: true
+    severity: MUST
+    name: "Pre-QA Automatico"
+    description: "Fases operacionais avancam por PASS do pre-qa-lite, sem aprovacao humana manual."
+
+keywords:
+  - toque-de-wisky
+  - dr-opus-lite
+  - low-ticket
+  - ticto
+  - tsl
+  - lp-short
+  - meta-ads
+  - pre-qa

@@ -1,0 +1,505 @@
+# Toque de Wisky
+
+Toque de Wisky e o squad Lite para criacao rapida de funis low-ticket dentro
+do ecossistema Midas/AIOX. Ele foi desenhado como uma versao enxuta do
+Dr-Opus: preserva a disciplina de estrategia, copy, visual, paginas, auditoria
+e deploy, mas remove tudo que deixaria o projeto pesado demais para uma oferta
+simples de entrada.
+
+O objetivo e sair de um briefing inicial para um funil publicavel com:
+
+- Avatar profundo.
+- Oferta low-ticket.
+- Big Idea e mecanismo unico.
+- TSL.
+- LP Short.
+- 10 anuncios Meta Ads.
+- 10 criativos visuais.
+- Duas paginas HTML: `tsl.html` e `lp-short.html`.
+- Auditoria Pente Fino Lite.
+- Performance gate.
+- Deploy em Cloudflare Pages.
+- Checklist final de handoff.
+
+## Quando Usar
+
+Use o Toque de Wisky quando o projeto precisa de velocidade, clareza e escopo
+controlado. Ele e ideal para:
+
+- Produtos low-ticket de ate aproximadamente R$97.
+- Ofertas com checkout na Ticto.
+- Testes rapidos de nicho, promessa, mecanismo e criativos.
+- Funis que precisam de TSL e LP Short, mas nao precisam de VSL completa.
+- Projetos onde 10 bons anuncios sao melhores do que um pacote grande demais.
+- Squads filhos que devem seguir um contrato padrao, sem improvisar fases.
+
+Nao use este squad quando o projeto exige:
+
+- Funnel Design completo.
+- VSL standalone.
+- Pagina TSL+VSL.
+- Upsell, downsell ou obrigado como paginas obrigatorias.
+- Sequencias de email.
+- Traffic Plan completo.
+- Analytics GO/NO-GO.
+- Apresentacao final HTML.
+- Conversao de todos os outputs para PDF.
+- Pacote de 50 anuncios.
+
+Para esses casos, use o Dr-Opus completo ou crie outro squad adequado.
+
+## Dependencias
+
+Toque de Wisky e um squad derivado. Ele nao substitui o Dr-Opus, ele controla
+como os agentes herdados do Dr-Opus devem operar dentro de um escopo Lite.
+
+Dependencias esperadas no workspace AIOX:
+
+- `squads/Dr-Opus/squad.yaml`
+- Agentes herdados do Dr-Opus:
+  - `dr-master`
+  - `sherlock-holmes`
+  - `copy-chief`
+  - `visual-designer`
+  - `page-generator`
+  - `pente-fino-lp`
+  - `dan-kennedy`
+- Regras globais de compliance Meta Ads, voz em primeira pessoa e clean output.
+- Cloudflare Pages para deploy.
+- Checkout Ticto para CTAs e produtos.
+
+O arquivo principal `squad.yaml` declara:
+
+```yaml
+extends: squads/Dr-Opus/squad.yaml
+```
+
+Isso significa que o Toque de Wisky herda a forca operacional do Dr-Opus, mas
+o workflow e as regras deste squad vencem qualquer memoria, habito ou fase do
+Dr-Opus completo.
+
+## Como Instalar No Workspace
+
+Dentro de um projeto AIOX, o squad deve existir neste caminho canonico:
+
+```text
+squads/Toque-de-Wisky/
+```
+
+Estrutura essencial:
+
+```text
+squads/Toque-de-Wisky/
+├── README.md
+├── squad.yaml
+├── agents/
+│   └── pre-qa-lite.md
+├── rules/
+│   └── toque-de-wisky-rules.md
+├── tasks/
+│   ├── onboarding-create-child-squad-lite.md
+│   ├── avatar-deep-research-lite.md
+│   ├── offer-engineering-lite.md
+│   ├── create-big-idea-lite.md
+│   ├── copy-creation-lite.md
+│   ├── copy-creation-short-lite.md
+│   ├── visual-asset-design-lite.md
+│   ├── ad-creative-production-lite.md
+│   ├── generate-pages-lite.md
+│   ├── audit-lp-lite.md
+│   ├── performance-gate-lite.md
+│   ├── deploy-pages-lite.md
+│   └── checklist-final-lite.md
+└── workflows/
+    └── toque-de-wisky-workflow.yaml
+```
+
+## Como Iniciar Um Projeto
+
+O gatilho operacional e:
+
+```text
+Iniciar Toque de Wisky para [NOME DO PROJETO]
+```
+
+Variacoes aceitas:
+
+```text
+Iniciar workflow Toque de Wisky
+Criar Toque de Wisky para [NOME DO PROJETO]
+Novo projeto Toque de Wisky
+Bora criar um Toque de Wisky
+```
+
+Ao receber o gatilho, o `dr-master` deve iniciar a Fase 01 e conduzir o
+onboarding com uma pergunta por vez. O primeiro resultado concreto nao e copy,
+pagina ou criativo. O primeiro resultado e sempre a criacao de um squad filho.
+
+## Regra Mais Importante
+
+Todo projeto real deve ser executado em um squad filho:
+
+```text
+squads/{project_slug}/
+```
+
+O squad filho deve estender o Toque de Wisky:
+
+```yaml
+extends: squads/Toque-de-Wisky/squad.yaml
+```
+
+Ele nunca deve estender o Dr-Opus diretamente.
+
+Isso garante que o projeto filho receba:
+
+- Workflow Lite.
+- Regras canonicas do Toque de Wisky.
+- Pre-QA Lite automatico.
+- Bloqueio contra fases removidas.
+- Volume reduzido de ads e criativos.
+- Escopo restrito a TSL, LP Short e handoff simples.
+
+## O Que A Fase 01 Coleta
+
+O onboarding faz perguntas objetivas, uma por vez:
+
+1. Qual nome vamos dar ao projeto?
+2. Qual o nome do produto?
+3. Qual a ideia de produto, transformacao e publico que voce quer atacar?
+4. Tera um especialista real por tras do produto ou vamos criar um especialista ficticio?
+5. Qual faixa de preco voce imagina para o produto principal?
+6. O checkout sera na Ticto? Ja existe link ou sera criado depois?
+
+Se a resposta estiver vaga, o agente deve aprofundar antes de seguir.
+
+Saidas da Fase 01:
+
+```text
+squads/{project_slug}/squad.yaml
+squads/{project_slug}/data/specialist.md
+squads/{project_slug}/data/funnel-specs.md
+```
+
+## Ciclo De Execucao
+
+O workflow oficial e:
+
+```text
+squads/Toque-de-Wisky/workflows/toque-de-wisky-workflow.yaml
+```
+
+Ele possui 14 fases:
+
+| Fase | Nome | Agente principal | Saidas principais |
+| --- | --- | --- | --- |
+| 01 | Onboarding e squad filho | `dr-master` | `squad.yaml`, `specialist.md`, `funnel-specs.md` |
+| 02 | Avatar | `sherlock-holmes` | `buyer-persona.md`, `avatar-language-bank.md` |
+| 03 | Oferta | `dan-kennedy` | `products.md` |
+| 04 | Validacao GO/NO-GO | `dr-master` | `niche-kb.md`, specs revisadas |
+| 05 | Big Idea | `copy-chief` | `big-idea.md`, `strategy-brief.md` |
+| 06 | Copy Lite | `copy-chief` | TSL, headlines, 10 ads, order bump |
+| 07 | LP Short Copy | `copy-chief` | `lp-short-copy.md` |
+| 08 | Ativos visuais | `visual-designer` | WebPs de pagina e specs visuais |
+| 09 | Criativos de ads | `visual-designer` | 10 criativos visuais |
+| 10 | Paginas HTML | `page-generator` | `tsl.html`, `lp-short.html` |
+| 11 | Auditoria LP | `pente-fino-lp` | `pente-fino-lite-report.md` |
+| 12 | Performance | `page-generator` | `performance-lite-report.md` |
+| 13 | Deploy | `page-generator` | `live-urls.md` |
+| 14 | Checklist final | `dr-master` | checklist final em MD e PDF |
+
+Apenas a Fase 04 exige aprovacao humana formal de GO/NO-GO antes de produzir
+copy e paginas. As demais fases operacionais seguem com Pre-QA Lite automatico.
+
+## Como O Pre-QA Lite Funciona
+
+O agente `pre-qa-lite` e o gate automatico de qualidade do squad. Ele roda apos
+cada fase operacional.
+
+Veredictos:
+
+| Veredito | Efeito |
+| --- | --- |
+| `PASS` | Avanca automaticamente para a proxima fase |
+| `CONCERNS` | Pausa e pede decisao do `dr-master` |
+| `FAIL` | Bloqueia e devolve para o agente responsavel corrigir |
+
+O Pre-QA Lite falha imediatamente quando encontra:
+
+- Mais ou menos que 10 anuncios.
+- Mais ou menos que 10 criativos visuais.
+- Paginas alem de `tsl.html` e `lp-short.html`.
+- VSL, TSL+VSL, upsell, downsell, obrigado, emails ou analytics.
+- Termos internos visiveis ao cliente.
+- Terceira pessoa em textos de venda que deveriam estar na voz do especialista.
+- Emojis em paginas, labels ou entregaveis client-facing.
+- Meta Pixel direto com `fbq(`.
+- Plataforma de checkout diferente de Ticto.
+- Antes/depois em criativos de anuncio.
+
+Excecao importante:
+
+- Hero de pagina pode usar antes/depois quando isso estiver alinhado ao produto
+  e ao compliance do projeto.
+
+## Outputs Esperados
+
+Ao final de um projeto completo, o squad filho deve conter:
+
+```text
+data/
+├── specialist.md
+├── funnel-specs.md
+├── buyer-persona.md
+├── avatar-language-bank.md
+├── products.md
+└── niche-kb.md
+
+outputs/
+├── strategy/
+│   ├── big-idea.md
+│   └── strategy-brief.md
+├── copy/
+│   ├── tsl-sales-page.md
+│   ├── headline-pack.md
+│   ├── ads-copy.md
+│   ├── order-bump-copy.md
+│   └── lp-short-copy.md
+├── visual/
+│   ├── hero-image.webp
+│   ├── proof-grid.webp
+│   ├── pain-image-bw.webp
+│   ├── offer-stack-cluster.webp
+│   └── visual-assets-spec.md
+├── creatives/
+│   ├── creative-text-briefs.md
+│   ├── tipo-a-desejo/
+│   ├── tipo-b-dor/
+│   └── creative-specs.md
+├── pages/
+│   ├── tsl.html
+│   └── lp-short.html
+├── audit/
+│   ├── pente-fino-lite-report.md
+│   └── performance-lite-report.md
+├── deploy/
+│   └── live-urls.md
+└── checklist/
+    ├── project-checklist-final.md
+    └── project-checklist-final.pdf
+```
+
+O diretorio `deploy/` na raiz do squad filho deve conter os arquivos prontos
+para publicacao no Cloudflare Pages.
+
+## Regras De Copy
+
+Todo texto client-facing deve:
+
+- Estar em primeira pessoa, na voz do especialista.
+- Evitar falar do especialista em terceira pessoa.
+- Ter portugues revisado.
+- Nao conter placeholders.
+- Nao mencionar agentes, squads, AIOX, Dr-Opus, Toque de Wisky ou bastidores.
+- Respeitar compliance Meta Ads quando for usado em anuncio ou pagina de trafego.
+- Usar Ticto como plataforma de checkout.
+
+Na Fase 06, os 10 anuncios devem seguir esta distribuicao:
+
+- 4 Direto.
+- 3 Dor.
+- 2 Autoridade.
+- 1 Contraste.
+
+Cada anuncio deve conter:
+
+```markdown
+### AD-001 - {CATEGORIA} - {HOOK}
+[DIRECAO CRIATIVA]
+[HOOK]
+[BODY]
+[CTA]
+```
+
+## Regras Visuais
+
+Ativos de pagina:
+
+- Devem ser WebP.
+- Devem ser mobile-first.
+- Devem parecer realistas e coerentes com o nicho.
+- Podem usar antes/depois somente no Hero da pagina.
+
+Criativos de anuncio:
+
+- Exatamente 10 imagens.
+- 5 Tipo A: desejo + stack.
+- 5 Tipo B: dor + preco.
+- Texto na imagem ate 20% da area.
+- Zero antes/depois.
+- Zero claims absolutos.
+- Zero atributos pessoais diretos.
+- Naming recomendado:
+
+```text
+TDW-IMG-{NUM}-{CATEGORIA}-{HOOK}-V1
+```
+
+## Regras Das Paginas
+
+O page-generator deve gerar apenas:
+
+```text
+outputs/pages/tsl.html
+outputs/pages/lp-short.html
+```
+
+Requisitos obrigatorios:
+
+- HTML standalone.
+- Mobile-first.
+- UTMify v4.0 no `<head>`.
+- Zero `fbq(`.
+- Google Fonts permitido.
+- Zero emojis.
+- Zero placeholders.
+- CTAs para checkout Ticto.
+- Imagens em WebP.
+
+Primeira dobra recomendada:
+
+1. Sobrancelha curta.
+2. Headline.
+3. Subheadline.
+4. Hero Image.
+5. Frase segmentadora.
+6. CTA principal.
+
+## Anti-Atropelo
+
+Este squad existe para impedir que agentes herdados executem o Dr-Opus completo
+por habito. O contrato anti-atropelo e simples:
+
+- O workflow do Toque de Wisky e a fonte da verdade.
+- As tasks Lite vencem tasks herdadas.
+- `pre-qa-lite` bloqueia qualquer output fora do escopo.
+- Nenhuma fase removida pode ser reintroduzida sem mudanca formal do squad.
+- Squads filhos carregam regras do Toque de Wisky, nao regras do Dr-Opus
+  diretamente.
+
+Outputs proibidos:
+
+```text
+outputs/funnel/
+outputs/traffic/
+outputs/emails/
+outputs/analytics/
+outputs/pdfs/
+outputs/copy/vsl-script.md
+outputs/copy/tsl-vsl-sales-page.md
+outputs/copy/upsell-copy.md
+outputs/copy/downsell-copy.md
+outputs/copy/upsell-downsell-copy.md
+outputs/pages/tsl-vsl.html
+outputs/pages/upsell-oto.html
+outputs/pages/downsell.html
+outputs/pages/obrigado.html
+outputs/pages/thank-you.html
+outputs/pages/apresentacao.html
+```
+
+## Exemplo De Uso
+
+Usuario:
+
+```text
+Iniciar Toque de Wisky para Metodo Sono Leve
+```
+
+Fluxo esperado:
+
+1. `dr-master` pergunta nome do projeto, produto, publico, especialista, preco e Ticto.
+2. `dr-master` cria `squads/metodo-sono-leve/`.
+3. O squad filho estende `squads/Toque-de-Wisky/squad.yaml`.
+4. `sherlock-holmes` cria avatar e banco de linguagem.
+5. `dan-kennedy` estrutura produto, preco, garantia e bump.
+6. `dr-master` faz GO/NO-GO.
+7. `copy-chief` cria estrategia, TSL, LP Short, headlines, ads e bump.
+8. `visual-designer` cria ativos de pagina e 10 criativos de ads.
+9. `page-generator` gera as duas paginas HTML.
+10. `pente-fino-lp` audita copy, UX e compliance.
+11. `page-generator` roda performance e deploy.
+12. `dr-master` gera checklist final de handoff.
+
+## Checklist De Uso Correto
+
+Antes de iniciar:
+
+- Dr-Opus existe no workspace.
+- Toque de Wisky esta em `squads/Toque-de-Wisky/`.
+- Produto sera low-ticket.
+- Checkout sera Ticto.
+- Usuario aceita escopo Lite.
+
+Durante execucao:
+
+- Criar squad filho primeiro.
+- Fazer uma pergunta por vez no onboarding.
+- Rodar somente fases do workflow Lite.
+- Aplicar regras canonicas antes de cada entrega.
+- Usar Pre-QA Lite apos cada fase operacional.
+
+Antes do deploy:
+
+- TSL e LP Short abrem no navegador.
+- CTAs apontam para Ticto.
+- UTMify esta no `<head>`.
+- Nao existe `fbq(`.
+- Paginas estao abaixo de 800KB.
+- Imagens finais estao em WebP.
+- Mobile carrega em menos de 3 segundos.
+
+Antes do handoff:
+
+- Existem 10 ads.
+- Existem 10 criativos.
+- Existem URLs publicas das duas paginas.
+- Checklist final lista pendencias humanas.
+- Nenhum output client-facing contem termos internos.
+
+## Como Adaptar
+
+Mudancas permitidas:
+
+- Ajustar criterios de nicho.
+- Ajustar perguntas de onboarding.
+- Ajustar rubricas de Pre-QA Lite.
+- Ajustar layout das paginas.
+- Ajustar distribuicao interna dos 10 ads, se o total continuar sendo 10.
+
+Mudancas que exigem revisao formal do squad:
+
+- Aumentar volume de ads.
+- Adicionar VSL.
+- Adicionar emails.
+- Adicionar upsell ou downsell como fase obrigatoria.
+- Trocar Ticto por outra plataforma.
+- Reintroduzir analytics, traffic plan, apresentacao ou PDFs finais.
+
+## Arquivos Principais
+
+- `squad.yaml`: manifesto e contrato do squad.
+- `workflows/toque-de-wisky-workflow.yaml`: fonte da verdade operacional.
+- `rules/toque-de-wisky-rules.md`: regras canonicas que squads filhos carregam.
+- `agents/pre-qa-lite.md`: gate automatico de qualidade.
+- `tasks/*.md`: definicoes atomicas de execucao por fase.
+
+## Resumo
+
+Toque de Wisky e para produzir rapido sem virar bagunca. Ele usa a estrutura do
+Dr-Opus, mas obriga o projeto a ficar pequeno, publicavel e controlado. A regra
+central e sempre a mesma:
+
+```text
+Criar squad filho -> seguir workflow Lite -> validar com Pre-QA -> publicar TSL e LP Short -> entregar checklist final.
+```
