@@ -89,7 +89,7 @@ Nao produzir:
 - `pre-qa-lite` valida automaticamente cada fase operacional.
 - `PASS` avanca.
 - `FAIL` retorna ao agente responsavel.
-- `CONCERNS` escala ao `dr-master`.
+- `CONCERNS` escala ao `Wisky`.
 - Qualquer output fora do escopo Lite deve falhar.
 
 ## Anti-Atropelo

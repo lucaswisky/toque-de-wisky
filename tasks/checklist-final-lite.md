@@ -1,6 +1,6 @@
 ---
 task: checklist-final-lite
-responsavel: "@dr-master"
+responsavel: "@wisky"
 responsavel_type: agent
 atomic_layer: task
 elicit: false

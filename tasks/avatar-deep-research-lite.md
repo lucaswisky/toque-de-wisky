@@ -7,7 +7,7 @@ elicit: true
 squad: "Toque de Wisky"
 Entrada: |
   - data/specialist.md
-  - briefing inicial do dr-master
+  - briefing inicial do Wisky
 Saida: |
   - data/buyer-persona.md
   - data/avatar-language-bank.md

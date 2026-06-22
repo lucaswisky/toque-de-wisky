@@ -61,6 +61,7 @@ O pacote inclui:
 - Workflow oficial em `workflows/toque-de-wisky-workflow.yaml`.
 - Regras canonicas em `rules/toque-de-wisky-rules.md`.
 - Tasks de execucao em `tasks/`.
+- Orquestrador nativo em `agents/wisky.md`.
 - Gate automatico em `agents/pre-qa-lite.md`.
 - Papeis de agentes definidos no manifesto.
 - Skills e criterios de qualidade descritos nas tasks e regras.
@@ -85,6 +86,7 @@ squads/Toque-de-Wisky/
 ├── README.md
 ├── squad.yaml
 ├── agents/
+│   ├── wisky.md
 │   └── pre-qa-lite.md
 ├── rules/
 │   └── toque-de-wisky-rules.md
@@ -123,9 +125,27 @@ Novo projeto Toque de Wisky
 Bora criar um Toque de Wisky
 ```
 
-Ao receber o gatilho, o `dr-master` deve iniciar a Fase 01 e conduzir o
+Ao receber o gatilho, o `Wisky` deve iniciar a Fase 01 e conduzir o
 onboarding com uma pergunta por vez. O primeiro resultado concreto nao e copy,
 pagina ou criativo. O primeiro resultado e sempre a criacao de um squad filho.
+
+## Orquestrador Wisky
+
+Wisky e o orquestrador nativo do Toque de Wisky. Ele substitui qualquer
+necessidade de maestro externo: recebe o gatilho, conduz o onboarding, cria ou
+reutiliza o squad filho, aciona os agentes especializados, controla dependencias
+e interpreta os veredictos do Pre-QA Lite.
+
+Wisky e responsavel por:
+
+- Fazer uma pergunta por vez no onboarding.
+- Criar `squads/{project_slug}/` antes de qualquer fase operacional.
+- Preparar o briefing de cada agente especializado.
+- Acionar as fases na ordem do workflow oficial.
+- Validar o GO/NO-GO da Fase 04 com o usuario.
+- Resolver `CONCERNS` do Pre-QA Lite.
+- Bloquear qualquer output fora do escopo Lite.
+- Gerar o checklist final de handoff.
 
 ## Regra Mais Importante
 
@@ -186,10 +206,10 @@ Ele possui 14 fases:
 
 | Fase | Nome | Agente principal | Saidas principais |
 | --- | --- | --- | --- |
-| 01 | Onboarding e squad filho | `dr-master` | `squad.yaml`, `specialist.md`, `funnel-specs.md` |
+| 01 | Onboarding e squad filho | `Wisky` | `squad.yaml`, `specialist.md`, `funnel-specs.md` |
 | 02 | Avatar | `sherlock-holmes` | `buyer-persona.md`, `avatar-language-bank.md` |
 | 03 | Oferta | `dan-kennedy` | `products.md` |
-| 04 | Validacao GO/NO-GO | `dr-master` | `niche-kb.md`, specs revisadas |
+| 04 | Validacao GO/NO-GO | `Wisky` | `niche-kb.md`, specs revisadas |
 | 05 | Big Idea | `copy-chief` | `big-idea.md`, `strategy-brief.md` |
 | 06 | Copy Lite | `copy-chief` | TSL, headlines, 10 ads, order bump |
 | 07 | LP Short Copy | `copy-chief` | `lp-short-copy.md` |
@@ -199,7 +219,7 @@ Ele possui 14 fases:
 | 11 | Auditoria LP | `pente-fino-lp` | `pente-fino-lite-report.md` |
 | 12 | Performance | `page-generator` | `performance-lite-report.md` |
 | 13 | Deploy | `page-generator` | `live-urls.md` |
-| 14 | Checklist final | `dr-master` | checklist final em MD e PDF |
+| 14 | Checklist final | `Wisky` | checklist final em MD e PDF |
 
 Apenas a Fase 04 exige aprovacao humana formal de GO/NO-GO antes de produzir
 copy e paginas. As demais fases operacionais seguem com Pre-QA Lite automatico.
@@ -214,7 +234,7 @@ Veredictos:
 | Veredito | Efeito |
 | --- | --- |
 | `PASS` | Avanca automaticamente para a proxima fase |
-| `CONCERNS` | Pausa e pede decisao do `dr-master` |
+| `CONCERNS` | Pausa e pede decisao do `Wisky` |
 | `FAIL` | Bloqueia e devolve para o agente responsavel corrigir |
 
 O Pre-QA Lite falha imediatamente quando encontra:
@@ -411,18 +431,18 @@ Iniciar Toque de Wisky para Metodo Sono Leve
 
 Fluxo esperado:
 
-1. `dr-master` pergunta nome do projeto, produto, publico, especialista, preco e Ticto.
-2. `dr-master` cria `squads/metodo-sono-leve/`.
+1. `Wisky` pergunta nome do projeto, produto, publico, especialista, preco e Ticto.
+2. `Wisky` cria `squads/metodo-sono-leve/`.
 3. O squad filho estende `squads/Toque-de-Wisky/squad.yaml`.
 4. `sherlock-holmes` cria avatar e banco de linguagem.
 5. `dan-kennedy` estrutura produto, preco, garantia e bump.
-6. `dr-master` faz GO/NO-GO.
+6. `Wisky` faz GO/NO-GO.
 7. `copy-chief` cria estrategia, TSL, LP Short, headlines, ads e bump.
 8. `visual-designer` cria ativos de pagina e 10 criativos de ads.
 9. `page-generator` gera as duas paginas HTML.
 10. `pente-fino-lp` audita copy, UX e compliance.
 11. `page-generator` roda performance e deploy.
-12. `dr-master` gera checklist final de handoff.
+12. `Wisky` gera checklist final de handoff.
 
 ## Checklist De Uso Correto
 
@@ -484,6 +504,7 @@ Mudancas que exigem revisao formal do squad:
 - `squad.yaml`: manifesto e contrato do squad.
 - `workflows/toque-de-wisky-workflow.yaml`: fonte da verdade operacional.
 - `rules/toque-de-wisky-rules.md`: regras canonicas que squads filhos carregam.
+- `agents/wisky.md`: orquestrador nativo do squad.
 - `agents/pre-qa-lite.md`: gate automatico de qualidade.
 - `tasks/*.md`: definicoes atomicas de execucao por fase.
 

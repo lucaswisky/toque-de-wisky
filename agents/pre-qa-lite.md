@@ -27,7 +27,7 @@ agent:
 | Veredito | Efeito |
 |----------|--------|
 | PASS | Avanca automaticamente |
-| CONCERNS | Pausa e pede decisao do dr-master |
+| CONCERNS | Pausa e pede decisao do Wisky |
 | FAIL | Bloqueia e retorna ao agente responsavel |
 
 ## Rubrica Global

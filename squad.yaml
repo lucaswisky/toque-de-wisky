@@ -23,7 +23,7 @@ metadata:
 
 components:
   agent_roles:
-    - dr-master
+    - wisky
     - sherlock-holmes
     - copy-chief
     - visual-designer
@@ -31,6 +31,7 @@ components:
     - pente-fino-lp
     - dan-kennedy
   agents:
+    - agents/wisky.md
     - agents/pre-qa-lite.md
   rules:
     - rules/toque-de-wisky-rules.md

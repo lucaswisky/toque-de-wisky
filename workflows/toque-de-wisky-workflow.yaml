@@ -75,7 +75,7 @@ workflow:
     enabled: true
     agent: "pre-qa-lite"
     trigger: "Automatico apos cada fase operacional"
-    authority: "PASS avanca, FAIL retorna ao agente, CONCERNS escala ao dr-master"
+    authority: "PASS avanca, FAIL retorna ao agente, CONCERNS escala ao Wisky"
     applies_to:
       - phase-02-avatar
       - phase-03-offer
@@ -105,7 +105,7 @@ workflow:
 phases:
   - id: phase-01-onboarding
     name: "Fase 01 — Onboarding, Perguntas Iniciais e Criacao do Squad Filho"
-    agent: "dr-master"
+    agent: "wisky"
     trigger:
       phrase: "Iniciar Toque de Wisky"
       variations:
@@ -177,7 +177,7 @@ phases:
 
   - id: phase-04-validation
     name: "Fase 04 — Validacao Final, Niche KB e GO/NO-GO"
-    agent: "dr-master"
+    agent: "wisky"
     depends_on:
       - phase-03-offer
     action: |
@@ -353,7 +353,7 @@ phases:
 
   - id: phase-14-checklist-final
     name: "Fase 14 — Checklist Final de Handoff"
-    agent: "dr-master"
+    agent: "wisky"
     depends_on:
       - phase-09-ad-creatives
       - phase-13-deploy
