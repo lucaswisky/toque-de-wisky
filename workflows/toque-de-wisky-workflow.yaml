@@ -71,6 +71,50 @@ workflow:
       page_hero_before_after: "allowed"
       ad_creative_before_after: "forbidden"
 
+  orchestration_contract:
+    orchestrator: "wisky"
+    agent_definition: agents/wisky.md
+    authority: |
+      Wisky e o controlador nativo do workflow. Ele recebe gatilhos, conduz
+      onboarding, cria ou reutiliza o squad filho, prepara briefings, valida
+      dependencias, aciona agentes especializados, interpreta Pre-QA Lite e
+      encerra o projeto com checklist final.
+    direct_execution_phases:
+      - phase-01-onboarding
+      - phase-04-validation
+      - phase-14-checklist-final
+    delegated_execution_phases:
+      - phase-02-avatar
+      - phase-03-offer
+      - phase-05-strategy
+      - phase-06-copy
+      - phase-07-lp-short
+      - phase-08-visual
+      - phase-09-ad-creatives
+      - phase-10-pages
+      - phase-11-audit
+      - phase-12-performance
+      - phase-13-deploy
+    control_loop:
+      before_each_phase:
+        - "Confirmar que dependencias da fase existem"
+        - "Preparar briefing enxuto para o agente responsavel"
+        - "Reforcar outputs permitidos e proibidos quando houver risco de atropelo"
+      after_each_operational_phase:
+        - "Acionar pre-qa-lite"
+        - "Avancar em PASS"
+        - "Devolver para o agente responsavel em FAIL"
+        - "Decidir, devolver ou pedir decisao humana em CONCERNS"
+      human_decision_points:
+        - phase-04-validation
+    anti_atropelo:
+      enabled: true
+      enforcement_agent: "wisky"
+      rule: |
+        Se qualquer agente tentar executar fase, task ou output fora deste
+        workflow, Wisky deve bloquear a execucao e redirecionar para a fase
+        correta.
+
   pre_qa_gate:
     enabled: true
     agent: "pre-qa-lite"
@@ -106,6 +150,7 @@ phases:
   - id: phase-01-onboarding
     name: "Fase 01 — Onboarding, Perguntas Iniciais e Criacao do Squad Filho"
     agent: "wisky"
+    orchestrated_by: "wisky"
     trigger:
       phrase: "Iniciar Toque de Wisky"
       variations:
@@ -144,6 +189,7 @@ phases:
   - id: phase-02-avatar
     name: "Fase 02 — Pesquisa Profunda do Avatar"
     agent: "sherlock-holmes"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-01-onboarding
     tasks:
@@ -161,6 +207,7 @@ phases:
   - id: phase-03-offer
     name: "Fase 03 — Engenharia da Oferta"
     agent: "dan-kennedy"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-02-avatar
     tasks:
@@ -178,6 +225,7 @@ phases:
   - id: phase-04-validation
     name: "Fase 04 — Validacao Final, Niche KB e GO/NO-GO"
     agent: "wisky"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-03-offer
     action: |
@@ -197,6 +245,7 @@ phases:
   - id: phase-05-strategy
     name: "Fase 05 — Estrategia, Big Idea e Mecanismo Unico"
     agent: "copy-chief"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-04-validation
     tasks:
@@ -214,6 +263,7 @@ phases:
   - id: phase-06-copy
     name: "Fase 06 — TSL, Headlines, 10 Ads e Bumps"
     agent: "copy-chief"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-05-strategy
     tasks:
@@ -235,6 +285,7 @@ phases:
   - id: phase-07-lp-short
     name: "Fase 07 — LP Short"
     agent: "copy-chief"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-06-copy
     tasks:
@@ -250,6 +301,7 @@ phases:
   - id: phase-08-visual
     name: "Fase 08 — Ativos Visuais Obrigatorios"
     agent: "visual-designer"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-06-copy
     tasks:
@@ -267,6 +319,7 @@ phases:
   - id: phase-09-ad-creatives
     name: "Fase 09 — Criativos Visuais de Ads"
     agent: "dan-kennedy + visual-designer"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-06-copy
       - phase-08-visual
@@ -287,6 +340,7 @@ phases:
   - id: phase-10-pages
     name: "Fase 10 — HTML das Paginas"
     agent: "page-generator"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-07-lp-short
       - phase-08-visual
@@ -306,6 +360,7 @@ phases:
   - id: phase-11-audit
     name: "Fase 11 — Auditoria Pente Fino"
     agent: "pente-fino-lp"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-10-pages
     tasks:
@@ -322,6 +377,7 @@ phases:
   - id: phase-12-performance
     name: "Fase 12 — Performance Gate"
     agent: "page-generator"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-11-audit
     tasks:
@@ -337,6 +393,7 @@ phases:
   - id: phase-13-deploy
     name: "Fase 13 — Deploy Cloudflare Pages"
     agent: "page-generator"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-12-performance
     tasks:
@@ -354,6 +411,7 @@ phases:
   - id: phase-14-checklist-final
     name: "Fase 14 — Checklist Final de Handoff"
     agent: "wisky"
+    orchestrated_by: "wisky"
     depends_on:
       - phase-09-ad-creatives
       - phase-13-deploy
