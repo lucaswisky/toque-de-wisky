@@ -1,0 +1,46 @@
+{
+  "name": "@toque-de-wisky/squad",
+  "version": "1.0.0",
+  "description": "Squad Lite para criação rápida de funis low-ticket Midas. Agentes, regras, templates e SOPs para um workflow enxuto com TSL, LP Short, 10 ads e criativos visuais.",
+  "keywords": [
+    "toque-de-wisky",
+    "squad",
+    "aiox",
+    "low-ticket",
+    "ticto",
+    "tsl",
+    "lp-short",
+    "meta-ads",
+    "copy",
+    "funil",
+    "marketing"
+  ],
+  "author": "Lucas Wisky / Midas.IA",
+  "license": "MIT",
+  "bin": {
+    "toque-de-wisky": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "agents/",
+    "audits/",
+    "checklists/",
+    "data/",
+    "knowledge/",
+    "rules/",
+    "sops/",
+    "tasks/",
+    "templates/",
+    "workflows/",
+    "squad.yaml",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vinrod123/toque-de-wisky.git"
+  }
+}

@@ -1,0 +1,18 @@
+# Dev e CI
+.aiox-core/
+.antigravity/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.github/
+.kimi/
+.env*
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Arquivos de contexto de agentes externos
+AGENTS.md
