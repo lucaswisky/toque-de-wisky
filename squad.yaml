@@ -6,7 +6,7 @@ license: MIT
 
 metadata:
   created: "2026-06-21"
-  updated: "2026-06-21"
+  updated: "2026-06-22"
   domain: marketing
   sub_domain: direct_response_low_ticket_lite
   funnel_type: low_ticket_lite
@@ -33,8 +33,44 @@ components:
   agents:
     - agents/wisky.md
     - agents/pre-qa-lite.md
+    - agents/sherlock-holmes.md
+    - agents/copy-chief.md
+    - agents/copy-sub-squad/eugene-schwartz.md
+    - agents/copy-sub-squad/todd-brown.md
+    - agents/copy-sub-squad/stefan-georgi.md
+    - agents/copy-sub-squad/hormozi-hooks.md
+    - agents/copy-sub-squad/dan-kennedy.md
+    - agents/visual-designer.md
+    - agents/page-generator.md
+    - agents/pente-fino-lp.md
   rules:
     - rules/toque-de-wisky-rules.md
+    - rules/clean-output-rules.md
+    - rules/first-person-voice-rule.md
+    - rules/landing-page-rules.md
+  data:
+    - data/copywriting-frameworks.md
+  templates:
+    - templates/tsl-page-framework.md
+    - templates/lp-short-framework.md
+    - templates/visual-assets-framework.md
+  knowledge:
+    - knowledge/tsl-competitive-analysis/
+    - knowledge/meta-ads-compliance-guide.md
+    - knowledge/creative-reference-dr-lowtick.md
+    - knowledge/benchmarks-dr-lowtick.md
+    - knowledge/creative-example-1.png
+    - knowledge/creative-example-2.png
+    - knowledge/creative-example-3.png
+    - knowledge/creative-example-4.png
+    - knowledge/creative-example-5.png
+    - knowledge/creative-example-6.png
+    - knowledge/creative-example-7.png
+  sops:
+    - sops/ai/SOP-AI-002-copy-pipeline.md
+    - sops/ai/SOP-AI-004-page-generation.md
+  checklists:
+    - checklists/pente-fino-checklist.md
   tasks:
     - tasks/onboarding-create-child-squad-lite.md
     - tasks/avatar-deep-research-lite.md
@@ -88,9 +124,19 @@ workflow_contract:
 rule_contract:
   canonical_rules:
     - squads/Toque-de-Wisky/rules/toque-de-wisky-rules.md
+    - squads/Toque-de-Wisky/rules/landing-page-rules.md
   operational_rule: |
     Agentes e squads filhos DEVEM carregar as regras canonicas do Toque de Wisky.
     Squads filhos NAO devem carregar regras de squads externos diretamente.
+    Agentes, sub-agentes de copy, regras de output limpo, pacto de voz,
+    frameworks de copy, regras de pagina, templates, SOPs, checklists e
+    knowledge do proprio Toque de Wisky sao obrigatorios nas fases que
+    alimentam avatar, oferta, estrategia, copy, visual, HTML, auditoria,
+    performance e handoff.
+  path_rule: |
+    A Fase 01 define `project_root: squads/{project_slug}`. Todas as fases
+    seguintes devem ler e escrever `data/`, `outputs/` e `deploy/` dentro desse
+    project_root, nao dentro do pacote base `squads/Toque-de-Wisky/`.
   applies_to:
     ads: "Regras canonicas do Toque de Wisky: Compliance Meta, primeira pessoa, portugues revisado, clean output e Ticto Only"
     pages: "Regras canonicas do Toque de Wisky: estrutura visual/HTML, mobile-first, primeira dobra, Hero Antes/Depois, WebP, UTMify"
@@ -108,10 +154,14 @@ execution_guardrails:
   severity: MUST
   rules:
     - "Executar somente fases em workflow_contract.active_phases"
+    - "Definir project_root na Fase 01 antes de qualquer fase operacional"
+    - "Escrever outputs somente dentro do project_root ativo"
     - "Nao importar workflow externo completo como plano de execucao"
-    - "Nao executar tasks removidas, mesmo que o agente herdado mencione essas tasks"
-    - "Se uma task herdada conflitar com Toque de Wisky, prevalece a task Lite ou pre-qa-lite"
+    - "Nao executar tasks removidas, mesmo que uma memoria de outro fluxo mencione essas tasks"
+    - "Se uma task externa conflitar com Toque de Wisky, prevalece a task Lite ou pre-qa-lite"
     - "Pre-QA Lite deve bloquear qualquer output de fase removida"
+    - "Toda fase que produz ou altera outputs deve salvar outputs/qa/{phase-id}-execution-compliance.md"
+    - "Nenhuma fase avanca sem outputs/qa/{phase-id}-release-gate.md com PASS ou decisao registrada de Wisky em CONCERNS"
 
 rules:
   ads_volume_lite:
@@ -143,7 +193,7 @@ rules:
     enabled: true
     severity: MUST
     name: "Pre-QA Automatico"
-    description: "Fases operacionais avancam por PASS do pre-qa-lite, sem aprovacao humana manual."
+    description: "Todas as fases avancam por PASS do pre-qa-lite ou decisao registrada de Wisky em CONCERNS."
 
 keywords:
   - toque-de-wisky

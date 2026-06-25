@@ -63,7 +63,10 @@ O pacote inclui:
 - Tasks de execucao em `tasks/`.
 - Orquestrador nativo em `agents/wisky.md`.
 - Gate automatico em `agents/pre-qa-lite.md`.
-- Papeis de agentes definidos no manifesto.
+- Agentes nativos de avatar, oferta, copy, visual, pagina e auditoria.
+- Copy Sub-Squad nativo para awareness, Big Idea, RMBC, hooks e direct response.
+- SOPs de copy e paginas.
+- Knowledge local de compliance Meta, criativos low-ticket e benchmarks.
 - Skills e criterios de qualidade descritos nas tasks e regras.
 
 O arquivo principal `squad.yaml` declara o contrato operacional do squad. O
@@ -87,9 +90,29 @@ squads/Toque-de-Wisky/
 ├── squad.yaml
 ├── agents/
 │   ├── wisky.md
-│   └── pre-qa-lite.md
+│   ├── pre-qa-lite.md
+│   ├── sherlock-holmes.md
+│   ├── copy-chief.md
+│   ├── visual-designer.md
+│   ├── page-generator.md
+│   ├── pente-fino-lp.md
+│   └── copy-sub-squad/
 ├── rules/
-│   └── toque-de-wisky-rules.md
+│   ├── toque-de-wisky-rules.md
+│   ├── clean-output-rules.md
+│   ├── first-person-voice-rule.md
+│   └── landing-page-rules.md
+├── data/
+│   └── copywriting-frameworks.md
+├── sops/
+│   └── ai/
+│       ├── SOP-AI-002-copy-pipeline.md
+│       └── SOP-AI-004-page-generation.md
+├── knowledge/
+│   ├── meta-ads-compliance-guide.md
+│   ├── creative-reference-dr-lowtick.md
+│   ├── benchmarks-dr-lowtick.md
+│   └── tsl-competitive-analysis/
 ├── tasks/
 │   ├── onboarding-create-child-squad-lite.md
 │   ├── avatar-deep-research-lite.md
@@ -242,6 +265,9 @@ O Pre-QA Lite falha imediatamente quando encontra:
 - Mais ou menos que 10 anuncios.
 - Mais ou menos que 10 criativos visuais.
 - Paginas alem de `tsl.html` e `lp-short.html`.
+- TSL que nao siga `templates/tsl-page-framework.md`.
+- LP Short que nao siga `templates/lp-short-framework.md`.
+- Ativos visuais que nao sigam `templates/visual-assets-framework.md`.
 - VSL, TSL+VSL, upsell, downsell, obrigado, emails ou analytics.
 - Termos internos visiveis ao cliente.
 - Terceira pessoa em textos de venda que deveriam estar na voz do especialista.
@@ -360,6 +386,22 @@ TDW-IMG-{NUM}-{CATEGORIA}-{HOOK}-V1
 
 ## Regras Das Paginas
 
+Antes de qualquer geracao, auditoria, performance ou handoff de pagina, os
+agentes devem carregar integralmente:
+
+```text
+rules/landing-page-rules.md
+templates/tsl-page-framework.md
+templates/lp-short-framework.md
+templates/visual-assets-framework.md
+sops/ai/SOP-AI-004-page-generation.md
+checklists/pente-fino-checklist.md
+knowledge/tsl-competitive-analysis/
+```
+
+Esses arquivos sao contrato operacional, nao material opcional. O README nao
+substitui esses arquivos e nao autoriza resumo.
+
 O page-generator deve gerar apenas:
 
 ```text
@@ -378,6 +420,10 @@ Requisitos obrigatorios:
 - Zero placeholders.
 - CTAs para checkout Ticto.
 - Imagens em WebP.
+- TSL completa contra `templates/tsl-page-framework.md`.
+- LP Short completa contra `templates/lp-short-framework.md`.
+- Ativos visuais completos contra `templates/visual-assets-framework.md`.
+- SOP de pagina Lite aplicada, sem VSL, upsell, downsell ou obrigado.
 
 Primeira dobra recomendada:
 
@@ -394,7 +440,7 @@ Este squad existe para impedir que agentes executem fases de funil completo por
 habito. O contrato anti-atropelo e simples:
 
 - O workflow do Toque de Wisky e a fonte da verdade.
-- As tasks Lite vencem tasks herdadas.
+- As tasks Lite vencem tasks externas ou memorias de outro fluxo.
 - `pre-qa-lite` bloqueia qualquer output fora do escopo.
 - Nenhuma fase removida pode ser reintroduzida sem mudanca formal do squad.
 - Squads filhos carregam regras do Toque de Wisky, nao regras de squads
@@ -465,6 +511,9 @@ Durante execucao:
 Antes do deploy:
 
 - TSL e LP Short abrem no navegador.
+- TSL foi conferida contra `templates/tsl-page-framework.md`.
+- LP Short foi conferida contra `templates/lp-short-framework.md`.
+- Ativos visuais foram conferidos contra `templates/visual-assets-framework.md`.
 - CTAs apontam para Ticto.
 - UTMify esta no `<head>`.
 - Nao existe `fbq(`.
@@ -504,8 +553,26 @@ Mudancas que exigem revisao formal do squad:
 - `squad.yaml`: manifesto e contrato do squad.
 - `workflows/toque-de-wisky-workflow.yaml`: fonte da verdade operacional.
 - `rules/toque-de-wisky-rules.md`: regras canonicas que squads filhos carregam.
+- `rules/clean-output-rules.md`: output limpo e portugues client-ready desde a origem.
+- `rules/first-person-voice-rule.md`: pacto de primeira pessoa na voz do especialista.
+- `rules/landing-page-rules.md`: lei de landing pages do Toque de Wisky.
+- `data/copywriting-frameworks.md`: biblioteca de frameworks de copy do squad.
+- `sops/ai/SOP-AI-002-copy-pipeline.md`: pipeline de copy, TSL, LP Short, 10 ads e bump.
+- `templates/tsl-page-framework.md`: estrutura completa da TSL.
+- `templates/lp-short-framework.md`: estrutura completa da LP Short.
+- `templates/visual-assets-framework.md`: ativos visuais obrigatorios.
+- `sops/ai/SOP-AI-004-page-generation.md`: pipeline tecnico de HTML Lite.
+- `checklists/pente-fino-checklist.md`: checklist de auditoria Pente Fino.
+- `knowledge/tsl-competitive-analysis/`: knowledge completo de copy, oferta, design e visual.
+- `knowledge/meta-ads-compliance-guide.md`: compliance Meta local do Toque.
+- `knowledge/creative-reference-dr-lowtick.md`: padroes visuais validados para criativos.
+- `knowledge/benchmarks-dr-lowtick.md`: benchmarks de anuncios, pagina, checkout e financeiro.
+- `audits/phase-completeness-audit.md`: auditoria de paridade das fases.
 - `agents/wisky.md`: orquestrador nativo do squad.
 - `agents/pre-qa-lite.md`: gate automatico de qualidade.
+- `agents/sherlock-holmes.md`: avatar profundo e 100+ dimensoes.
+- `agents/copy-chief.md`: orquestracao do Copy Sub-Squad.
+- `agents/copy-sub-squad/`: especialistas de awareness, Big Idea, RMBC, hooks e direct response.
 - `tasks/*.md`: definicoes atomicas de execucao por fase.
 
 ## Resumo

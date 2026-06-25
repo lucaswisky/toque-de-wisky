@@ -17,10 +17,22 @@ workflow:
     canonical_rules: squads/Toque-de-Wisky/rules/toque-de-wisky-rules.md
     inherit_external_rules: false
     inherit_external_workflow: false
+    project_root_template: "squads/{project_slug}"
+    path_resolution: |
+      A Fase 01 cria ou seleciona o `project_root` em `squads/{project_slug}`.
+      A partir da Fase 02, TODOS os caminhos relativos em `data/`, `outputs/`
+      e `deploy/` devem ser resolvidos dentro desse `project_root`, nunca na
+      raiz do pacote `squads/Toque-de-Wisky/` e nunca na raiz do repositorio.
+      Exemplo: `outputs/copy/ads-copy.md` significa
+      `squads/{project_slug}/outputs/copy/ads-copy.md`.
     hard_rule: |
       Nenhuma fase, task ou output fora do escopo Lite pode ser executado por
       memoria do agente, habito de workflow completo ou referencia externa. Em
       caso de conflito, este workflow e o pre-qa-lite vencem.
+    package_files_are_read_only: |
+      Arquivos em `squads/Toque-de-Wisky/` sao contrato, regras, agentes, tasks
+      e workflow. A execucao de um projeto nao deve salvar outputs nesse pacote;
+      deve salvar outputs apenas no `project_root` do squad filho.
     allowed_outputs:
       - "squads/{project_slug}/"
       - "squads/{project_slug}/squad.yaml"
@@ -48,6 +60,9 @@ workflow:
       - outputs/audit/performance-lite-report.md
       - deploy/
       - outputs/deploy/live-urls.md
+      - outputs/qa/
+      - outputs/qa/{phase-id}-execution-compliance.md
+      - outputs/qa/{phase-id}-release-gate.md
       - outputs/checklist/project-checklist-final.md
       - outputs/checklist/project-checklist-final.pdf
     forbidden_outputs:
@@ -97,6 +112,7 @@ workflow:
       - phase-13-deploy
     control_loop:
       before_each_phase:
+        - "Confirmar project_root ativo para fases 02 a 14"
         - "Confirmar que dependencias da fase existem"
         - "Preparar briefing enxuto para o agente responsavel"
         - "Reforcar outputs permitidos e proibidos quando houver risco de atropelo"
@@ -118,11 +134,23 @@ workflow:
   pre_qa_gate:
     enabled: true
     agent: "pre-qa-lite"
-    trigger: "Automatico apos cada fase operacional"
+    trigger: "Automatico apos cada fase do workflow"
     authority: "PASS avanca, FAIL retorna ao agente, CONCERNS escala ao Wisky"
+    required_artifact: "outputs/qa/{phase-id}-release-gate.md"
+    release_rule: "Nenhuma fase avanca sem PASS ou decisao explicita de Wisky registrada em caso de CONCERNS"
+    behavior: |
+      1. Ao concluir uma fase, Wisky ativa o Pre-QA Lite automaticamente.
+      2. Pre-QA Lite valida o execution_contract da fase, outputs, regras e escopo Lite.
+      3. Pre-QA Lite verifica `outputs/qa/{phase-id}-execution-compliance.md`.
+      4. Se PASS: Wisky registra a liberacao e avanca.
+      5. Se CONCERNS: Wisky corrige, aceita com justificativa ou escala ao humano.
+      6. Se FAIL: Wisky bloqueia a proxima fase e devolve ao agente responsavel.
+      7. O release gate deve ser salvo em `outputs/qa/{phase-id}-release-gate.md`.
     applies_to:
+      - phase-01-onboarding
       - phase-02-avatar
       - phase-03-offer
+      - phase-04-validation
       - phase-05-strategy
       - phase-06-copy
       - phase-07-lp-short
@@ -146,9 +174,60 @@ workflow:
     - phase-8-presentation
     - phase-9-delivery
 
+phase_execution_contract: &phase_execution_contract
+  required: true
+  applies_to: "Todos os agentes, subagentes e handoffs da fase"
+  purpose: "Garantir execucao aderente ao workflow Toque de Wisky, regras canonicas, tasks, SOPs, templates, contextos, outputs e criterios da fase"
+  mandatory_sequence:
+    - "Ler integralmente a definicao da fase atual em workflows/toque-de-wisky-workflow.yaml"
+    - "Ler integralmente todas as tasks listadas na fase"
+    - "Confirmar project_root ativo antes de ler ou escrever outputs das fases 02 a 14"
+    - "Ler todos os arquivos de entrada e context_from da fase antes de decidir ou escrever"
+    - "Ler rules/toque-de-wisky-rules.md e regras canonicas aplicaveis"
+    - "Ler templates, SOPs, checklists e knowledge citados pela fase, task ou tipo de output"
+    - "Executar somente action, tasks, outputs e success_criteria declarados na fase"
+    - "Nao criar outputs proibidos nem fases removidas do escopo Lite"
+    - "Antes de concluir, verificar outputs fisicos, clean output, primeira pessoa quando client-facing, portugues, Ticto, UTMify e criterios da fase"
+  hard_blocks:
+    - "Proibido escrever outputs no pacote base squads/Toque-de-Wisky/ durante execucao de projeto"
+    - "Proibido criar entregaveis removidos: VSL, TSL+VSL, upsell, downsell, obrigado, emails, analytics, traffic plan, apresentacao final, pacote de PDFs ou 50 anuncios"
+    - "Proibido declarar fase concluida sem gerar todos os outputs definidos"
+    - "Proibido ignorar rules/clean-output-rules.md em outputs client-facing"
+    - "Proibido ignorar knowledge/meta-ads-compliance-guide.md em anuncios, criativos ou paginas destinadas a trafego"
+  completion_evidence:
+    - "Registrar arquivos de workflow/task/contexto/regras/templates/SOPs/knowledge consultados"
+    - "Registrar outputs criados e criterios atendidos"
+    - "Salvar outputs/qa/{phase-id}-execution-compliance.md sempre que a fase produzir ou alterar outputs"
+
+phase_release_gate: &phase_release_gate
+  required: true
+  agent: "pre-qa-lite"
+  agent_name: "Vega Lite"
+  orchestrator: "Wisky"
+  purpose: "Auditar a fase concluida e liberar, bloquear ou devolver para correcao antes da proxima fase"
+  trigger: "Automatico apos a conclusao de cada fase"
+  verdicts:
+    PASS: "Wisky registra a liberacao e avanca para a proxima fase"
+    CONCERNS: "Wisky decide entre corrigir, aceitar com justificativa registrada ou escalar ao humano"
+    FAIL: "Wisky bloqueia o avanco e devolve ao agente responsavel"
+  audit_scope:
+    - "execution_contract da fase"
+    - "project_root e dependencias fisicamente disponiveis"
+    - "tasks, context_from, outputs e success_criteria da fase"
+    - "rules/toque-de-wisky-rules.md"
+    - "rules/clean-output-rules.md quando houver output client-facing"
+    - "rules/first-person-voice-rule.md quando houver copy, pagina, anuncio ou checklist client-facing"
+    - "rules/landing-page-rules.md quando houver copy/pagina/visual/auditoria/performance"
+    - "knowledge/meta-ads-compliance-guide.md quando houver anuncios, criativos ou paginas para trafego"
+    - "escopo Lite do Toque de Wisky"
+  required_artifact: "outputs/qa/{phase-id}-release-gate.md"
+  release_rule: "Nenhuma fase avanca sem PASS ou decisao explicita de Wisky registrada em caso de CONCERNS"
+
 phases:
   - id: phase-01-onboarding
     name: "Fase 01 — Onboarding, Perguntas Iniciais e Criacao do Squad Filho"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "wisky"
     orchestrated_by: "wisky"
     trigger:
@@ -164,7 +243,8 @@ phases:
       Conduzir onboarding inicial, coletar dados do especialista, produto,
       publico, preco, checkout Ticto e nome do projeto/squad filho.
       Apos a coleta minima, criar o squad filho em `squads/{project_slug}/`
-      estendendo `squads/Toque-de-Wisky/squad.yaml`.
+      estendendo `squads/Toque-de-Wisky/squad.yaml` e definir esse caminho como
+      `project_root` obrigatorio para todas as fases seguintes.
     interaction_mode: "UMA pergunta por vez. Aprofundar quando a resposta estiver vaga."
     squad_creation_rule: |
       Sempre que o gatilho iniciar um produto/projeto novo, criar um squad filho
@@ -176,18 +256,24 @@ phases:
       - "squads/{project_slug}/squad.yaml"
       - "squads/{project_slug}/data/specialist.md"
       - "squads/{project_slug}/data/funnel-specs.md"
+      - "`project_root` definido como squads/{project_slug}"
+      - "outputs/qa/phase-01-onboarding-execution-compliance.md"
     success_criteria:
       - "Nome do projeto e produto definidos"
       - "Squad filho criado em squads/{project_slug}/"
       - "squad.yaml do filho estende squads/Toque-de-Wisky/squad.yaml"
       - "data/specialist.md preenchido sem placeholders"
       - "data/funnel-specs.md preenchido sem placeholders"
+      - "project_root definido e comunicado aos agentes"
+      - "outputs/qa/phase-01-onboarding-execution-compliance.md criado"
     human_approval:
       required: false
       note: "Fase interativa de coleta. Nao e gate de aprovacao."
 
   - id: phase-02-avatar
     name: "Fase 02 — Pesquisa Profunda do Avatar"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "sherlock-holmes"
     orchestrated_by: "wisky"
     depends_on:
@@ -200,12 +286,18 @@ phases:
     success_criteria:
       - "Avatar profundo gerado"
       - "Banco de linguagem gerado"
+      - "15 blocos psicologicos preenchidos"
+      - "Framework de 100+ dimensoes do Sherlock Holmes aplicado"
+      - "Awareness e sofisticacao definidos"
+      - "20+ frases literais do publico"
       - "Pre-QA Lite PASS"
     human_approval:
       required: false
 
   - id: phase-03-offer
     name: "Fase 03 — Engenharia da Oferta"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "dan-kennedy"
     orchestrated_by: "wisky"
     depends_on:
@@ -216,7 +308,12 @@ phases:
       - data/products.md
     success_criteria:
       - "Produto principal definido"
+      - "10 nomes de oferta avaliados"
       - "Pelo menos 1 order bump definido"
+      - "Value stack com ancoragem minima 7x"
+      - "3 bonus/componentes de valor definidos"
+      - "3 modulos/partes e 3 depoimentos modelo definidos"
+      - "Mecanismo unico nomeado"
       - "Checkout Ticto"
       - "Pre-QA Lite PASS"
     human_approval:
@@ -224,6 +321,8 @@ phases:
 
   - id: phase-04-validation
     name: "Fase 04 — Validacao Final, Niche KB e GO/NO-GO"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "wisky"
     orchestrated_by: "wisky"
     depends_on:
@@ -231,6 +330,8 @@ phases:
     action: |
       Validar data files, preencher niche KB, declarar GO/NO-GO e liberar
       execucao operacional.
+      Salvar `outputs/qa/phase-04-validation-execution-compliance.md` com
+      arquivos verificados, decisao humana, GO/NO-GO, premissas e criterios atendidos.
     context_from:
       - data/specialist.md
       - data/buyer-persona.md
@@ -238,12 +339,15 @@ phases:
     outputs:
       - data/niche-kb.md
       - data/funnel-specs.md
+      - outputs/qa/phase-04-validation-execution-compliance.md
     human_approval:
       required: true
       checkpoint: "GO/NO-GO antes de produzir copy e paginas"
 
   - id: phase-05-strategy
     name: "Fase 05 — Estrategia, Big Idea e Mecanismo Unico"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "copy-chief"
     orchestrated_by: "wisky"
     depends_on:
@@ -256,12 +360,18 @@ phases:
     success_criteria:
       - "Big Idea clara"
       - "Mecanismo unico crivel"
+      - "Two-Part Mechanism definido"
+      - "Schwartz, Todd Brown e Stefan Georgi aplicados via Copy Chief"
+      - "Awareness, sofisticacao, mass desire e tipo de lead definidos"
+      - "Strategy brief orienta TSL, LP Short e visual"
       - "Pre-QA Lite PASS"
     human_approval:
       required: false
 
   - id: phase-06-copy
     name: "Fase 06 — TSL, Headlines, 10 Ads e Bumps"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "copy-chief"
     orchestrated_by: "wisky"
     depends_on:
@@ -275,15 +385,22 @@ phases:
       - outputs/copy/order-bump-copy.md
     success_criteria:
       - "TSL gerada"
+      - "TSL conforme framework TSL completo"
+      - "TSL com minimo 2500 palavras e 15 fascinations"
       - "Headline pack gerado"
+      - "Headline pack com 20 headlines, 5 finalistas e vencedora"
       - "Exatamente 10 ads"
+      - "Ads com notas de compliance Meta"
       - "Order bump pronto"
+      - "SOP-AI-002 aplicada"
       - "Pre-QA Lite PASS"
     human_approval:
       required: false
 
   - id: phase-07-lp-short
     name: "Fase 07 — LP Short"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "copy-chief"
     orchestrated_by: "wisky"
     depends_on:
@@ -294,12 +411,18 @@ phases:
       - outputs/copy/lp-short-copy.md
     success_criteria:
       - "LP Short copy gerada"
+      - "LP Short conforme framework LP Short completo"
+      - "11 secoes completas"
+      - "10 hooks, top 3 e headline vencedora"
+      - "SOP-AI-002 aplicada"
       - "Pre-QA Lite PASS"
     human_approval:
       required: false
 
   - id: phase-08-visual
     name: "Fase 08 — Ativos Visuais Obrigatorios"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "visual-designer"
     orchestrated_by: "wisky"
     depends_on:
@@ -310,7 +433,9 @@ phases:
       - outputs/visual/
       - outputs/visual/visual-assets-spec.md
     success_criteria:
-      - "Ativos visuais WebP gerados"
+      - "Ativos visuais WebP gerados conforme framework visual completo"
+      - "Minimo 18+ ativos visuais cobertos ou justificados"
+      - "Scroll Test visual 8/8 PASS"
       - "Hero antes/depois permitido; criativos de anuncio sem antes/depois"
       - "Pre-QA Lite PASS"
     human_approval:
@@ -318,6 +443,8 @@ phases:
 
   - id: phase-09-ad-creatives
     name: "Fase 09 — Criativos Visuais de Ads"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "dan-kennedy + visual-designer"
     orchestrated_by: "wisky"
     depends_on:
@@ -333,12 +460,16 @@ phases:
     success_criteria:
       - "10 criativos visuais gerados"
       - "5 Tipo A e 5 Tipo B"
+      - "Creative reference low-ticket aplicada"
+      - "Mapeamento ad -> criativo documentado"
       - "Pre-QA Lite PASS"
     human_approval:
       required: false
 
   - id: phase-10-pages
     name: "Fase 10 — HTML das Paginas"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "page-generator"
     orchestrated_by: "wisky"
     depends_on:
@@ -352,6 +483,9 @@ phases:
     success_criteria:
       - "TSL HTML gerada"
       - "LP Short HTML gerada"
+      - "TSL conforme framework TSL completo"
+      - "LP Short conforme framework LP Short completo"
+      - "Ativos visuais aplicados conforme framework visual completo"
       - "UTMify v4.0 instalado"
       - "Pre-QA Lite PASS"
     human_approval:
@@ -359,6 +493,8 @@ phases:
 
   - id: phase-11-audit
     name: "Fase 11 — Auditoria Pente Fino"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "pente-fino-lp"
     orchestrated_by: "wisky"
     depends_on:
@@ -369,6 +505,7 @@ phases:
       - outputs/audit/pente-fino-lite-report.md
     success_criteria:
       - "Auditoria TSL e LP Short concluida"
+      - "Auditoria comparou paginas contra frameworks completos"
       - "Issues HIGH corrigidos"
       - "Pre-QA Lite PASS"
     human_approval:
@@ -376,6 +513,8 @@ phases:
 
   - id: phase-12-performance
     name: "Fase 12 — Performance Gate"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "page-generator"
     orchestrated_by: "wisky"
     depends_on:
@@ -392,6 +531,8 @@ phases:
 
   - id: phase-13-deploy
     name: "Fase 13 — Deploy Cloudflare Pages"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "page-generator"
     orchestrated_by: "wisky"
     depends_on:
@@ -410,6 +551,8 @@ phases:
 
   - id: phase-14-checklist-final
     name: "Fase 14 — Checklist Final de Handoff"
+    execution_contract: *phase_execution_contract
+    release_gate: *phase_release_gate
     agent: "wisky"
     orchestrated_by: "wisky"
     depends_on:

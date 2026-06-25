@@ -15,6 +15,7 @@ Saida: |
   - squads/{project_slug}/squad.yaml
   - squads/{project_slug}/data/specialist.md
   - squads/{project_slug}/data/funnel-specs.md
+  - project_root definido como squads/{project_slug}
 human_approval:
   required: false
   checkpoint: "Onboarding interativo; nao e gate de aprovacao"
@@ -27,6 +28,25 @@ human_approval:
 Ao receber o gatilho do Toque de Wisky, conduzir o onboarding inicial e criar
 um squad filho para o projeto usando o Toque de Wisky como base operacional.
 
+## Governanca Obrigatoria da Task
+
+Antes de concluir esta fase, Wisky deve:
+
+1. Ler a fase `phase-01-onboarding` em `workflows/toque-de-wisky-workflow.yaml`.
+2. Ler esta task inteira.
+3. Ler `squad.yaml` e `rules/toque-de-wisky-rules.md`.
+4. Confirmar que o squad filho estende o Toque de Wisky e nao outro squad.
+5. Confirmar que `project_root` foi definido como `squads/{project_slug}`.
+6. Registrar evidencias em `outputs/qa/phase-01-onboarding-execution-compliance.md`:
+   - respostas coletadas;
+   - squad filho criado/reutilizado;
+   - arquivos criados;
+   - project_root definido;
+   - criterios atendidos.
+
+Wisky so pode liberar a proxima fase depois do `release_gate` do Pre-QA Lite em
+`outputs/qa/phase-01-onboarding-release-gate.md`.
+
 ## Regra Principal
 
 O squad filho DEVE estender:
@@ -37,6 +57,16 @@ extends: squads/Toque-de-Wisky/squad.yaml
 
 Nao estender squads externos diretamente. O filho deve puxar as regras,
 workflow, tasks e guardrails do Toque de Wisky.
+
+Depois de criar ou reutilizar o squad filho, definir:
+
+```yaml
+project_root: "squads/{project_slug}"
+```
+
+Todas as fases seguintes devem resolver caminhos relativos dentro desse
+`project_root`. Exemplo: `outputs/copy/ads-copy.md` significa
+`squads/{project_slug}/outputs/copy/ads-copy.md`.
 
 ## Perguntas Obrigatorias
 
@@ -125,4 +155,5 @@ Gerar `data/funnel-specs.md` com:
 - `squad.yaml` do filho estende `squads/Toque-de-Wisky/squad.yaml`
 - `data/specialist.md` preenchido sem placeholders
 - `data/funnel-specs.md` preenchido sem placeholders
+- `project_root` definido e comunicado aos agentes
 - Nenhuma fase operacional executada antes da criacao do filho
